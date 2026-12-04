@@ -81,6 +81,7 @@ elif page == ":material/person: Patient Characteristics":
             "This bar chart shows the distribution of age groups among patients. " \
             "Most patients fall into the 50-59 and 60-69 age groups."
         )
+        
     if right.button("Statistics", width = "stretch"):
         st.subheader("Gender Distribution")
         st.write(data.get_category_count("Gender"))
@@ -96,8 +97,6 @@ elif page == ":material/person: Patient Characteristics":
 
         st.subheader("Family History Distribution")
         st.write(data.get_category_count("Family_History"))
-
-
 
 elif page == ":material/smoking_rooms: Lifestyle Factors":
 
@@ -147,13 +146,11 @@ elif page == ":material/smoking_rooms: Lifestyle Factors":
         smoker_count = lifestyle_df["Smoking_Status"].value_counts(dropna=True)
         current_smokers = lifestyle_df["Smoking_Status"] == "Current Smoker"
 
-
         st.subheader("Smoking Status Distribution")
-        st.write("Mean Cigarettes per day:" f"{data.calc_mean('Cigarettes_Per_Day', lifestyle_df[current_smokers]):.2f}")
-        st.write("Median Cigarettes per day:" f"{data.calc_median('Cigarettes_Per_Day', lifestyle_df[current_smokers]):.2f}")
-        st.write("Mode Cigarettes per day:" f"{data.calc_mode('Cigarettes_Per_Day', lifestyle_df[current_smokers]):.2f}")
+        st.write("Mean Cigarettes per day: " f"{data.calc_mean('Cigarettes_Per_Day', lifestyle_df[current_smokers]):.2f}")
+        st.write("Median Cigarettes per day: " f"{data.calc_median('Cigarettes_Per_Day', lifestyle_df[current_smokers]):.2f}")
+        st.write("Mode Cigarettes per day: " f"{data.calc_mode('Cigarettes_Per_Day', lifestyle_df[current_smokers]):.2f}")
         st.write(smoker_count)
-
 
         st.subheader("Alcohol Use Distribution")
         st.write(data.get_category_count("Alcohol_Use"))
@@ -163,9 +160,6 @@ elif page == ":material/smoking_rooms: Lifestyle Factors":
 
         st.subheader("Exercise Frequency Distribution")
         st.write(data.get_category_count("Exercise_Frequency"))
-
-
-
 
 elif page == ":material/park: Environmental Factors":
 
