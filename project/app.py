@@ -76,14 +76,14 @@ elif page == ":material/person: Patient Characteristics":
         st.subheader("Age Group Distribution")
         st.image("age_group_distribution.png")
 
-    if right.button("Gender Statistics", width = "stretch"):
+    if right.button("Statistics", width = "stretch"):
         st.subheader("Gender Distribution")
         st.write(data.get_category_count("Gender"))
 
         st.subheader("Age Group Distribution")
-        st.write("Mean Age: ", data.calc_mean("Age", patient_df))
-        st.write("Median Age: ", data.calc_median("Age", patient_df))
-        st.write("Mode Age: ", data.calc_mode("Age", patient_df))
+        st.write("Mean Age: ", f"{data.calc_mean('Age', patient_df):.2f}")
+        st.write("Median Age: ", f"{data.calc_median('Age', patient_df):.2f}")
+        st.write("Mode Age: ", f"{data.calc_mode('Age', patient_df):.2f}")
         st.write(data.get_category_count("Age_Group"))
 
         st.subheader("Country Distribution")
@@ -104,17 +104,46 @@ elif page == ":material/smoking_rooms: Lifestyle Factors":
     
     """)
 
-    st.subheader("Smoking Status")
-    st.image("smoking_status_distribution.png")
+    left, middle, right = st.columns(3)
 
-    st.subheader("Alcohol Use")
-    st.image("alcohol_use_distribution.png")
+    left.button("Reset", type = "primary", width = "stretch")
 
-    st.subheader("Cigarettes Per Day")
-    st.image("cigarettes_per_day_distribution.png")
+    if middle.button("Visuals", width = "stretch"):
+        st.subheader("Smoking Status")
+        st.image("smoking_status_distribution.png")
 
-    st.subheader("Exercise Frequency")
-    st.image("exercise_frequency_distribution.png")
+        st.subheader("Alcohol Use")
+        st.image("alcohol_use_distribution.png")
+
+        st.subheader("Cigarettes Per Day")
+        st.image("cigarettes_per_day_distribution.png")
+
+        st.subheader("Exercise Frequency")
+        st.image("exercise_frequency_distribution.png")
+
+    if right.button("Statistics", width = "stretch"):
+        lifestyle_df = df.filter(items=["Smoking_Status", "Cigarettes_Per_Day", "Alcohol_Use", "Exercise_Frequency"])
+        smoker_count = lifestyle_df["Smoking_Status"].value_counts(dropna=True)
+        current_smokers = lifestyle_df["Smoking_Status"] == "Current Smoker"
+
+
+        st.subheader("Smoking Status Distribution")
+        st.write("Mean Cigarettes per day:" f"{data.calc_mean('Cigarettes_Per_Day', lifestyle_df[current_smokers]):.2f}")
+        st.write("Median Cigarettes per day:" f"{data.calc_median('Cigarettes_Per_Day', lifestyle_df[current_smokers]):.2f}")
+        st.write("Mode Cigarettes per day:" f"{data.calc_mode('Cigarettes_Per_Day', lifestyle_df[current_smokers]):.2f}")
+        st.write(smoker_count)
+
+
+        st.subheader("Alcohol Use Distribution")
+        st.write(data.get_category_count("Alcohol_Use"))
+
+        st.subheader("Cigarettes Per Day Distribution")
+        st.write(data.get_category_count("Cigarettes_Per_Day"))
+
+        st.subheader("Exercise Frequency Distribution")
+        st.write(data.get_category_count("Exercise_Frequency"))
+
+
 
 
 elif page == ":material/park: Environmental Factors":
@@ -126,6 +155,21 @@ elif page == ":material/park: Environmental Factors":
     Use the tabs to navigate the type of information you want to display.
     
     """)
+    
+    left, middle, right = st.columns(3)
 
-    st.subheader("Air Pollution Exposure")
-    st.image("air_pollution_heatmap.png")
+    left.button("Reset", type = "primary", width = "stretch")
+
+    if middle.button("Visuals", width = "stretch"):
+        st.subheader("Air Pollution Exposure by WHO Region")
+        st.image("air_pollution_heatmap.png")
+
+    if right.button("Statistics", width = "stretch"):
+        st.subheader("West pacific Countries with High Air Pollution Exposure")
+        west_pac = df[df["WHO_Region"] == "Western Pacific"]
+        high_west_pac = west_pac[west_pac["Air_Pollution_Exposure"] == "High"]
+        high_west_filtered = high_west_pac.filter(items=["WHO_Region", "Country", "Air_Pollution_Exposure"])
+        high_countries = high_west_filtered["Country"].unique()
+
+        st.write(high_countries)
+        
