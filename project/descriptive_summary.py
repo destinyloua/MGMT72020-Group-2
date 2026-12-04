@@ -8,7 +8,7 @@ class DescriptiveSummary:
     def __init__(self, data):
         self.data = data
 
-    def get_category_count(self, category, df):
+    def get_category_count(self, category):
         """Returns a count of the number of patients in each category."""
         return self.data[category].value_counts(dropna=True)
     
@@ -34,6 +34,7 @@ class DescriptiveSummary:
                 colors=["#66b3ff", "#ff9999"])
         plt.title("Gender Distribution")
         plt.axis("equal")
+        plt.savefig("gender_distribution.png")
         plt.show()
 
     def age_group_bar_chart(self):
@@ -50,6 +51,7 @@ class DescriptiveSummary:
         plt.xlabel("Age Group")
         plt.ylabel("Number of Patients")
         plt.bar_label(bars)
+        plt.savefig("age_group_distribution.png")
         plt.show()
 
     def smoking_status_bar_chart(self):
@@ -64,6 +66,7 @@ class DescriptiveSummary:
         plt.xlabel("Smoking Status")
         plt.ylabel("Number of Patients")
         plt.bar_label(bars)
+        plt.savefig("smoking_status_distribution.png") 
         plt.show()
 
     def alcohol_use_bar_chart(self):
@@ -80,6 +83,7 @@ class DescriptiveSummary:
         plt.xlabel("Alcohol Use")
         plt.ylabel("Number of Patients")
         plt.bar_label(bars)
+        plt.savefig("alcohol_use_distribution.png")
         plt.show()
 
     def cigs_per_day_hist(self):
@@ -91,6 +95,7 @@ class DescriptiveSummary:
         plt.title("Cigarettes Per Day Distribution")
         plt.xlabel("Cigarettes Per Day")
         plt.ylabel("Number of Patients")
+        plt.savefig("cigarettes_per_day_distribution.png")
         plt.show()
 
     def exercise_freq_bar_chart(self):
@@ -107,6 +112,7 @@ class DescriptiveSummary:
         plt.xlabel("Exercise Frequency")
         plt.ylabel("Number of Patients")
         plt.bar_label(bars)
+        plt.savefig("exercise_frequency_distribution.png")
         plt.show()
     
     def air_pollution_heatmap(self):
@@ -121,5 +127,6 @@ class DescriptiveSummary:
                     cmap="coolwarm")
         plt.title("Air Pollution Exposure by WHO Region")
         plt.xlabel("Air Pollution Level")
-        plt.ylabel("WHO Region")    
+        plt.ylabel("WHO Region")  
+        plt.savefig("air_pollution_heatmap.png", dpi=300, bbox_inches='tight')  
         plt.show()
