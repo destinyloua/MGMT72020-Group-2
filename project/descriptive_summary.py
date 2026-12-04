@@ -8,7 +8,7 @@ class DescriptiveSummary:
     def __init__(self, data):
         self.data = data
 
-    def get_category_count(self, category, df):
+    def get_category_count(self, category):
         """Returns a count of the number of patients in each category."""
         return self.data[category].value_counts(dropna=True)
     

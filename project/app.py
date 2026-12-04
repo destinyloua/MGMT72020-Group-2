@@ -57,26 +57,36 @@ elif page == ":material/person: Patient Characteristics":
 
     st.title("Patient Characteristics")
 
-    st.button("Reset", type = "primary")
+    left, middle, right = st.columns(3)
 
-    st.subheader("Gender Distribution")
+    left.button("Reset", type = "primary", width = "stretch")
 
-    if st.button("Visual"):
+    
+
+    if middle.button("Visuals", width = "stretch"):
+        st.subheader("Gender Distribution")
         st.image("gender_distribution.png")
 
-    if st.button("Statistics"):
-        st.write(ds.get_category_count("Gender", patient_df))
-        st.write("Mean Age: ", ds.calc_mean("Age", patient_df))
-        st.write("Median Age: ", ds.calc_median("Age", patient_df))
-        st.write("Mode Age: ", ds.calc_mode("Age", patient_df),"\n")
-        st.write(ds.get_category_count("Age_Group", patient_df),"\n")
-        st.write(ds.get_category_count("Country", patient_df),"\n")
-        st.write(ds.get_category_count("Family_History", patient_df),"\n")
-    
-    #st.image("gender_distribution.png")    
+        st.subheader("Age Group Distribution")
+        st.image("age_group_distribution.png")
 
-    st.subheader("Age Group Distribution")
-    st.image("age_group_distribution.png")
+    if right.button("Gender Statistics", width = "stretch"):
+        st.subheader("Gender Distribution")
+        st.write(data.get_category_count("Gender"))
+
+        st.subheader("Age Group Distribution")
+        st.write("Mean Age: ", data.calc_mean("Age", patient_df))
+        st.write("Median Age: ", data.calc_median("Age", patient_df))
+        st.write("Mode Age: ", data.calc_mode("Age", patient_df))
+        st.write(data.get_category_count("Age_Group"))
+
+        st.subheader("Country Distribution")
+        st.write(data.get_category_count("Country"))
+
+        st.subheader("Family History Distribution")
+        st.write(data.get_category_count("Family_History"))
+
+
 
 elif page == ":material/smoking_rooms: Lifestyle Factors":
 
