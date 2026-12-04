@@ -56,6 +56,12 @@ elif page == ":material/person: Patient Characteristics":
     patient_df = df.filter(items=["Gender", "Age", "Age_Group", "Country", "Family_History"])
 
     st.title("Patient Characteristics")
+    st.markdown("""
+
+    This section provides insights into the demographic characteristics of patients. 
+    Use the tabs to navigate the type of information you want to display.
+    
+    """)
 
     left, middle, right = st.columns(3)
 
@@ -91,6 +97,12 @@ elif page == ":material/person: Patient Characteristics":
 elif page == ":material/smoking_rooms: Lifestyle Factors":
 
     st.title("Lifestyle Factors")
+    st.markdown("""
+
+    This section provides insights into the patient lifestyle factors and behaviours. 
+    Use the tabs to navigate the type of information you want to display.
+    
+    """)
 
     st.subheader("Smoking Status")
     st.image("smoking_status_distribution.png")
@@ -108,6 +120,12 @@ elif page == ":material/smoking_rooms: Lifestyle Factors":
 elif page == ":material/park: Environmental Factors":
 
     st.title("Environmental Factors")
+    st.markdown("""
+
+    This section provides insights into the environmental factors and exposures. 
+    Use the tabs to navigate the type of information you want to display.
+    
+    """)
 
     st.subheader("Air Pollution Exposure")
     st.image("air_pollution_heatmap.png")
