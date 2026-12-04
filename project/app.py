@@ -34,12 +34,12 @@ page = st.sidebar.radio(
 if page == ":material/home: Home":
 
     st.title("Lung Cancer Analysis")
-    st.header("Group 2: Destiny, Liam, Selena")
+    st.subheader("Group 2: Destiny, Liam, Selena")
 
     # Description of the project
     st.markdown("""
 
-    This interactive dashboard explores lung cancer data, 
+    This interactive web app explores lung cancer data, 
     focusing on three key areas:
 
     - **Patient Characteristics:** Demographic characteristics of patients.
@@ -67,15 +67,20 @@ elif page == ":material/person: Patient Characteristics":
 
     left.button("Reset", type = "primary", width = "stretch")
 
-    
-
     if middle.button("Visuals", width = "stretch"):
         st.subheader("Gender Distribution")
         st.image("gender_distribution.png")
+        st.write(
+            "This bar chart shows the distribution of gender among patients. " \
+            "Most patients in the dataset are male at about 62.4% and the remaining 37.6% are female."
+        )
 
         st.subheader("Age Group Distribution")
         st.image("age_group_distribution.png")
-
+        st.write(
+            "This bar chart shows the distribution of age groups among patients. " \
+            "Most patients fall into the 50-59 and 60-69 age groups."
+        )
     if right.button("Statistics", width = "stretch"):
         st.subheader("Gender Distribution")
         st.write(data.get_category_count("Gender"))
@@ -111,15 +116,31 @@ elif page == ":material/smoking_rooms: Lifestyle Factors":
     if middle.button("Visuals", width = "stretch"):
         st.subheader("Smoking Status")
         st.image("smoking_status_distribution.png")
+        st.write(
+            "This bar chart shows the distribution of smoking status among patients. " \
+            "It is interesting to note that the majority of patients have never smoked."
+        )
 
         st.subheader("Alcohol Use")
         st.image("alcohol_use_distribution.png")
+        st.write(
+            "This bar chart shows the distribution of alcohol use among patients. " \
+            "Most patients reported moderate or no alcohol use, but it is unclear how alcohol use was measured."
+        )
 
         st.subheader("Cigarettes Per Day")
         st.image("cigarettes_per_day_distribution.png")
+        st.write(
+            "This bar chart shows the distribution of cigarettes smoked per day among patients. " \
+            "The majority of patients reported smoking less than 10 cigarettes per day."
+        )
 
         st.subheader("Exercise Frequency")
         st.image("exercise_frequency_distribution.png")
+        st.write(
+            "This bar chart shows the distribution of exercise frequency among patients. " \
+            "Most patients reported low to moderate exercise frequency, but the exact type of exercise is unknown."
+        )
 
     if right.button("Statistics", width = "stretch"):
         lifestyle_df = df.filter(items=["Smoking_Status", "Cigarettes_Per_Day", "Alcohol_Use", "Exercise_Frequency"])
@@ -163,9 +184,15 @@ elif page == ":material/park: Environmental Factors":
     if middle.button("Visuals", width = "stretch"):
         st.subheader("Air Pollution Exposure by WHO Region")
         st.image("air_pollution_heatmap.png")
+        st.write(
+            "This heatmap shows the distribution of air pollution levels across different regions. " \
+            "The Western Pacific region has the highest number of patients who were exposed to high levels " \
+            "of air pollution."
+        )
 
     if right.button("Statistics", width = "stretch"):
         st.subheader("West pacific Countries with High Air Pollution Exposure")
+        st.write("The following countries in the Western Pacific region have patients who were exposed to high levels of air pollution:")
         west_pac = df[df["WHO_Region"] == "Western Pacific"]
         high_west_pac = west_pac[west_pac["Air_Pollution_Exposure"] == "High"]
         high_west_filtered = high_west_pac.filter(items=["WHO_Region", "Country", "Air_Pollution_Exposure"])
