@@ -53,10 +53,27 @@ if page == ":material/home: Home":
 
 elif page == ":material/person: Patient Characteristics":
 
+    patient_df = df.filter(items=["Gender", "Age", "Age_Group", "Country", "Family_History"])
+
     st.title("Patient Characteristics")
 
+    st.button("Reset", type = "primary")
+
     st.subheader("Gender Distribution")
-    st.image("gender_distribution.png")    
+
+    if st.button("Visual"):
+        st.image("gender_distribution.png")
+
+    if st.button("Statistics"):
+        st.write(ds.get_category_count("Gender", patient_df))
+        st.write("Mean Age: ", ds.calc_mean("Age", patient_df))
+        st.write("Median Age: ", ds.calc_median("Age", patient_df))
+        st.write("Mode Age: ", ds.calc_mode("Age", patient_df),"\n")
+        st.write(ds.get_category_count("Age_Group", patient_df),"\n")
+        st.write(ds.get_category_count("Country", patient_df),"\n")
+        st.write(ds.get_category_count("Family_History", patient_df),"\n")
+    
+    #st.image("gender_distribution.png")    
 
     st.subheader("Age Group Distribution")
     st.image("age_group_distribution.png")
