@@ -31,7 +31,7 @@ class TestLoadData(unittest.TestCase):
         })
 
         test_summary = ds.DescriptiveSummary(df)
-        actual = test_summary.get_category_count('Column1', df)
+        actual = test_summary.get_category_count('Column1')
         expected = pd.Series(
             {'a': 2, 'b': 1, 'c': 1}, 
             name = 'count'
